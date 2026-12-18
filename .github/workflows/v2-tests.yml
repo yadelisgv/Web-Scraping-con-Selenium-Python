@@ -1,0 +1,38 @@
+name: v2 tests
+
+on:
+  push:
+    paths: ["v2/**", ".github/workflows/v2-tests.yml"]
+  pull_request:
+    paths: ["v2/**", ".github/workflows/v2-tests.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: inmuebles_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app -d inmuebles_test"
+          --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt
+      - name: Run tests
+        env:
+          TEST_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgresql+psycopg://app:app@localhost:5432/inmuebles_test' || '' }}
+        run: pytest -q
