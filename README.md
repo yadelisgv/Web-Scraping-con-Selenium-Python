@@ -1,5 +1,7 @@
 # Web-Scraping-con-Selenium-Python
 
+> **Evolución:** este repositorio conserva el scraper original (v1, en la raíz) y una versión con jobs asíncronos, base de datos e histórico de precios en [`v2/`](v2/). Qué cambió y por qué: [EVOLUCION.md](EVOLUCION.md).
+
 Este proyecto es un web scraper que extrae información de los inmuebles en venta de la página web de Idealista para los municipios de Málaga. Utiliza Python, Flask, Selenium, y Beautiful Soup para automatizar la navegación por la página web y extraer los datos relevantes.
 
 ## Tecnologías Utilizadas
